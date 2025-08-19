@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidhant Kumar | Frontend Developer & Data Analyst</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS (Animate on Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom styles to enhance the design */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #111827; /* A dark blue-gray */
+            color: #E5E7EB; /* Light gray text */
+            cursor: none; /* Hide the default cursor */
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top, rgba(55, 65, 81, 0.4), transparent 70%);
+        }
+        .section-title {
+            @apply text-3xl md:text-4xl font-bold text-center mb-12 text-white;
+        }
+        .skill-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(76, 143, 237, 0.2), 0 10px 10px -5px rgba(76, 143, 237, 0.1);
+        }
+        .project-card {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover {
+            transform: perspective(1000px) rotateY(5deg) rotateX(10deg) scale(1.05);
+        }
+        
+        /* --- Timeline --- */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: #374151;
+        }
+        .timeline-item {
+            position: relative;
+            width: 50%;
+        }
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 2.5rem;
+        }
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 2.5rem;
+        }
+        .timeline-dot {
+            content: '';
+            position: absolute;
+            top: 1.25rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            background-color: #4C8FED;
+            border-radius: 50%;
+            border: 4px solid #1F2937;
+            z-index: 10;
+        }
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -0.625rem;
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -0.625rem;
+        }
+
+        /* Responsive Timeline: Collapse to single column on mobile */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 1.25rem; /* 20px */
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 3rem; /* 48px */
+                padding-right: 0;
+                left: 0 !important;
+            }
+            .timeline-item:nth-child(even) {
+                padding-left: 3rem; /* 48px */
+            }
+            .timeline-dot {
+                left: calc(1.25rem - 0.625rem) !important;
+            }
+        }
+        
+        /* --- Custom Cursor --- */
+        .cursor-dot, .cursor-outline {
+            pointer-events: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, transform 0.2s ease-in-out;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #4C8FED;
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #4C8FED;
+            transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+        }
+        body:hover .cursor-dot, body:hover .cursor-outline {
+            opacity: 1;
+        }
+        .cursor-interact {
+            width: 60px;
+            height: 60px;
+            border-color: #fff;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Custom Cursor Elements -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-gray-900/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white">Sidhant Kumar</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-300 hover:text-blue-400 transition">About</a>
+                <a href="#skills" class="text-gray-300 hover:text-blue-400 transition">Skills</a>
+                <a href="#experience" class="text-gray-300 hover:text-blue-400 transition">Experience</a>
+                <a href="#projects" class="text-gray-300 hover:text-blue-400 transition">Projects</a>
+                <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#about" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">About</a>
+            <a href="#skills" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">Skills</a>
+            <a href="#experience" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">Experience</a>
+            <a href="#projects" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">Projects</a>
+            <a href="#contact" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center justify-center text-center hero-gradient">
+            <div class="container mx-auto px-6" data-aos="zoom-in">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-4">
+                    Hi, I'm Sidhant Kumar
+                </h1>
+                <p class="text-xl md:text-2xl font-medium text-blue-300 mb-8">
+                    I'm a <span id="typed-text"></span>
+                </p>
+                <p class="max-w-3xl mx-auto text-gray-300 text-lg md:text-xl mb-12">
+                    I build responsive web applications and extract meaningful insights from complex datasets, blending development expertise with a passion for data.
+                </p>
+                <a href="#projects" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full text-lg transition transform hover:scale-105">
+                    View My Work
+                </a>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-20 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title" data-aos="fade-up">About Me</h2>
+                <div class="max-w-4xl mx-auto text-center text-gray-300 text-lg" data-aos="fade-up" data-aos-delay="100">
+                    <p class="mb-6">
+                        I am a detail-oriented Web Developer with strong frontend skills and data analysis expertise. I thrive on contributing to innovative, data-driven projects.
+                    </p>
+                    <p>
+                        My goal is to deliver scalable solutions while continuously expanding my technical capabilities. I enjoy bridging the gap between visually appealing user interfaces and powerful data-backed functionality.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title" data-aos="fade-up">Technical Skills</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+                    <!-- Skill items will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-20 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title" data-aos="fade-up">Career Journey</h2>
+                <div class="relative max-w-4xl mx-auto timeline">
+                    <!-- Timeline items will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title" data-aos="fade-up">Key Projects</h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Project 1 -->
+                    <div class="bg-gray-800 rounded-xl p-8 project-card" data-aos="fade-right">
+                        <h3 class="text-2xl font-bold text-white mb-4">Unmanned Robotics Defence System</h3>
+                        <p class="text-gray-400 mb-6">A system for live surveillance, data recording, and real-time transfer.</p>
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-white mb-2">Features:</h4>
+                            <ul class="list-disc list-inside text-gray-300 space-y-1">
+                                <li>Real-time monitoring</li>
+                                <li>Video/data streaming</li>
+                                <li>Automation and remote control</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-3">Tech Stack:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-700 text-sm text-blue-300 py-1 px-3 rounded-full">Arduino</span>
+                                <span class="bg-gray-700 text-sm text-blue-300 py-1 px-3 rounded-full">ESP32</span>
+                                <span class="bg-gray-700 text-sm text-blue-300 py-1 px-3 rounded-full">IoT</span>
+                                <span class="bg-gray-700 text-sm text-blue-300 py-1 px-3 rounded-full">Sensors</span>
+                                <span class="bg-gray-700 text-sm text-blue-300 py-1 px-3 rounded-full">OpenCV</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project 2 -->
+                    <div class="bg-gray-800 rounded-xl p-8 project-card" data-aos="fade-left">
+                        <h3 class="text-2xl font-bold text-white mb-4">Customer Feedback Analysis</h3>
+                        <p class="text-gray-400 mb-6">Analyse product reviews to extract insights and improve product quality.</p>
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-white mb-2">Features:</h4>
+                            <ul class="list-disc list-inside text-gray-300 space-y-1">
+                                <li>Gibberish & language detection</li>
+                                <li>Spelling & profanity correction</li>
+                                <li>Sentiment & subjectivity analysis</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-3">Tech Stack:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-700 text-sm text-blue-300 py-1 px-3 rounded-full">Python</span>
+                                <span class="bg-gray-700 text-sm text-blue-300 py-1 px-3 rounded-full">NLP</span>
+                                <span class="bg-gray-700 text-sm text-blue-300 py-1 px-3 rounded-full">Machine Learning</span>
+                                <span class="bg-gray-700 text-sm text-blue-300 py-1 px-3 rounded-full">Random Forest</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-gray-900">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+                <p class="max-w-2xl mx-auto text-gray-300 text-lg mb-12" data-aos="fade-up" data-aos-delay="100">
+                    I'm currently open to new opportunities. If you have a project in mind or just want to connect, feel free to reach out!
+                </p>
+                
+                <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 mb-12" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center gap-3 text-lg">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <a href="mailto:ksidhant780@gmail.com" class="text-gray-300 hover:text-blue-400 transition-colors">ksidhant780@gmail.com</a>
+                    </div>
+                    <div class="flex items-center gap-3 text-lg">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        <a href="tel:+919304128498" class="text-gray-300 hover:text-blue-400 transition-colors">+91 9304128498</a>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <p class="text-gray-400 mb-4">Find me on</p>
+                    <div class="flex justify-center items-center space-x-6">
+                        <a href="https://www.linkedin.com/in/sidhant-kumar-317209202/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-blue-400 transition transform hover:scale-110">
+                            <span class="sr-only">LinkedIn</span>
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <a href="http://github.com/SIDHANTKUMARG?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition transform hover:scale-110">
+                            <span class="sr-only">GitHub</span>
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-400">
+            <div class="flex justify-center items-center space-x-6 mb-4">
+                <a href="https://www.linkedin.com/in/sidhant-kumar-317209202/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-blue-400 transition transform hover:scale-110">
+                    <span class="sr-only">LinkedIn</span>
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="http://github.com/SIDHANTKUMARG?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition transform hover:scale-110">
+                    <span class="sr-only">GitHub</span>
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg>
+                </a>
+                <a href="mailto:ksidhant780@gmail.com" class="text-gray-400 hover:text-blue-400 transition transform hover:scale-110">
+                    <span class="sr-only">Email</span>
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
+            </div>
+            <p>&copy; 2024 Sidhant Kumar. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- Typed.js for the typing animation -->
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    
+    <!-- AOS (Animate on Scroll) Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // --- Data from your resume ---
+        const skills = [
+            { name: 'JavaScript', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5h-2V11h2v5.5zm4-2.5h-2V11h2v3z"/></svg>' },
+            { name: 'HTML5', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 5v14l9 3 9-3V5l-9-3zm-1 15.5H7v-2h4v2zm0-3.5H7v-2h4v2zm0-3.5H7V8h4v2zm5 7h-4v-2h4v2zm0-3.5h-4v-2h4v2zm0-3.5h-4V8h4v2z"/></svg>' },
+            { name: 'CSS3', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 5v14l9 3 9-3V5l-9-3zm-1 15.5H7v-2h4v2zm0-3.5H7v-2h4v2zm0-3.5H7V8h4v2zm5 7h-4v-2h4v2zm0-3.5h-4v-2h4v2zm0-3.5h-4V8h4v2z"/></svg>' },
+            { name: 'React', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1.5-12h3v2h-3v-2zm0 3h3v2h-3v-2zm0 3h3v2h-3v-2z"/></svg>' },
+            { name: 'SQL', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>' },
+            { name: 'Python', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5h-2V11h2v5.5zm4-2.5h-2V11h2v3z"/></svg>' },
+            { name: 'Data Analysis', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>' },
+            { name: 'Firebase', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>' },
+            { name: 'Git', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>' },
+            { name: 'Power BI', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>' },
+            { name: 'Jira', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>' },
+            { name: 'VS Code', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>' },
+        ];
+
+        const experiences = [
+            {
+                role: 'Data Analytics Intern',
+                company: 'Pratinik Infotech!',
+                date: 'May 2025 - Present',
+                description: 'Analyse customer foot traffic and financial data to evaluate and improve branch performance. Identify key success factors and develop strategies for underperforming branches.',
+                align: 'odd'
+            },
+            {
+                role: 'Data Analytics and Visualization (Virtual Simulation)',
+                company: 'Accenture North America',
+                date: 'Apr 2023 - Aug 2023',
+                description: 'Completed a simulation advising a social media client. Cleaned, modelled, and analysed 7 datasets to uncover content trends and inform strategic decisions.',
+                align: 'even'
+            },
+            {
+                role: 'Software Developer Intern',
+                company: 'Kangaroo Agency',
+                date: 'Jan 2023 - May 2023',
+                description: 'Defined structure and reusable components for projects. Ensured high code quality through code reviews and collaborated with designers to translate vision into functionality.',
+                align: 'odd'
+            }
+        ];
+
+        // --- Dynamic Content Injection ---
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inject Skills
+            const skillsContainer = document.querySelector('#skills .grid');
+            skills.forEach((skill, index) => {
+                const skillElement = document.createElement('div');
+                skillElement.className = 'bg-gray-800 p-6 rounded-lg text-center skill-card flex flex-col items-center justify-center';
+                skillElement.setAttribute('data-aos', 'fade-up');
+                skillElement.setAttribute('data-aos-delay', index * 50);
+                skillElement.innerHTML = `
+                    <div class="text-blue-400 mb-4">${skill.icon}</div>
+                    <h3 class="text-lg font-semibold text-white">${skill.name}</h3>
+                `;
+                skillsContainer.appendChild(skillElement);
+            });
+
+            // Inject Experiences
+            const experienceContainer = document.querySelector('#experience .timeline');
+            experiences.forEach((exp, index) => {
+                const experienceElement = document.createElement('div');
+                experienceElement.className = `timeline-item mb-12`;
+                const alignment = window.innerWidth <= 768 ? 'right' : (exp.align === 'odd' ? 'right' : 'left');
+                experienceElement.setAttribute('data-aos', `fade-${alignment}`);
+                experienceElement.innerHTML = `
+                    <div class="timeline-dot"></div>
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                        <time class="text-sm font-semibold text-blue-400">${exp.date}</time>
+                        <h3 class="text-xl font-bold text-white mt-2 mb-2">${exp.role}</h3>
+                        <h4 class="text-md font-semibold text-gray-300 mb-3">${exp.company}</h4>
+                        <p class="text-gray-400">${exp.description}</p>
+                    </div>
+                `;
+                experienceContainer.appendChild(experienceElement);
+            });
+        });
+
+        // --- Library Initializations & Event Listeners ---
+        
+        // Initialize AOS (Animate on Scroll)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+        });
+
+        // Initialize Typed.js
+        new Typed('#typed-text', {
+            strings: ['a Frontend Developer.', 'a Data Analyst.'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            loop: true,
+            backDelay: 2000,
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Custom Cursor Logic ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', function(e) {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        const interactiveElements = document.querySelectorAll('a, button');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseover', () => {
+                cursorOutline.classList.add('cursor-interact');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.classList.remove('cursor-interact');
+            });
+        });
+
+    </script>
+</body>
+</html>
